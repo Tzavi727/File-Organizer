@@ -79,4 +79,10 @@ internal class LogService : ILogService
 
         _fullLog.Clear();
     }
+
+    public void FinalizeSession()
+    {
+        CommitSession();
+        SaveLog();
+    }
 }

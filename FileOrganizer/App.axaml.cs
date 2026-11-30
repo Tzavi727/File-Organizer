@@ -24,17 +24,18 @@ public class App : Application
             var appConfigs = new RuleService();
             var filePicker = new AvaloniaFilePickerService(mainWindow, appConfigs);
             var dialogService = new DialogService(mainWindow, appConfigs);
-            var logService = new LogService();
             var undoService = new UndoService();
+            var logService = new LogService();
             var preferencesService = new PreferencesService();
-            var sorterService = new SorterService(logService, undoService, appConfigs);
+            var sorterService = new SorterService(appConfigs);
+            var trackedSorterService = new TrackedSorterService(sorterService, logService, undoService);
             var themesService = new ThemesService(preferencesService);
 
 
             var mainViewModel = new MainViewModel
             (
                 filePicker,
-                sorterService,
+                trackedSorterService,
                 undoService,
                 preferencesService,
                 themesService,
