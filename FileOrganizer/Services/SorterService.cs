@@ -1,22 +1,20 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using FileOrganizer.Interfaces;
+using FileOrganizer.Records;
 
 namespace FileOrganizer.Services;
 
-internal class SorterService : ISorterService
+public class SorterService : ISorterService
 {
-    private readonly ILogService _logService;
-    private readonly IUndoService _undoService;
     private readonly RuleService _ruleService;
 
-    public SorterService(ILogService logService, IUndoService undoService, RuleService ruleService)
+    public SorterService(RuleService ruleService)
     {
-        _logService = logService;
-        _undoService = undoService;
         _ruleService = ruleService;
     }
 
-    private void MoveFile(string file, string destinationFolder, string path)
+    private FileRecord MoveFile(string file, string destinationFolder, string path)
     {
         string targetFolder = Path.Combine(path, destinationFolder);
         Directory.CreateDirectory(targetFolder);
@@ -24,16 +22,15 @@ internal class SorterService : ISorterService
         string finalPath = Path.Combine(targetFolder, fileName);
         File.Move(file, finalPath, true);
 
-        _undoService.AddToCurrentAction(Path.GetFileName(file), file, finalPath);
-        _logService.RecordMove(Path.GetFileName(file), file, finalPath);
+        return new FileRecord(fileName, file, finalPath);
     }
 
-    public int ExecuteOrganization(string path)
+    public List<FileRecord> ExecuteOrganization(string path)
     {
-        var fileCounter = 0;
+        var movedFiles = new List<FileRecord>();
         if (string.IsNullOrWhiteSpace(path) || !Path.Exists(path))
         {
-            return 0;
+            return movedFiles;
         }
 
         string[] files = Directory.GetFiles(path);
@@ -48,23 +45,17 @@ internal class SorterService : ISorterService
             {
                 continue;
             }
-
-            fileCounter++;
-            MoveFile(file, destinationFolder, path);
+            movedFiles.Add(MoveFile(file, destinationFolder, path));
         }
-
-        _logService.CommitSession();
-        _logService.SaveLog();
-        _undoService.CommitLastAction();
-        return fileCounter;
+        return movedFiles;
     }
 
-    public int ExecuteOrganizationByExtension(string path, string extension, string destinationFolder)
+    public List<FileRecord> ExecuteOrganizationByExtension(string path, string extension, string destinationFolder)
     {
-        var fileCounter = 0;
+        var movedFiles = new List<FileRecord>();
         if (string.IsNullOrWhiteSpace(path) || !Path.Exists(path))
         {
-            return 0;
+            return movedFiles;
         }
 
         string normalizedTargetExt = extension.TrimStart('.').ToLowerInvariant();
@@ -75,14 +66,9 @@ internal class SorterService : ISorterService
             string fileExt = Path.GetExtension(file).TrimStart('.').ToLowerInvariant();
             if (fileExt == normalizedTargetExt)
             {
-                fileCounter++;
-                MoveFile(file, destinationFolder, path);
+                movedFiles.Add(MoveFile(file, destinationFolder, path));
             }
         }
-
-        _logService.CommitSession();
-        _logService.SaveLog();
-        _undoService.CommitLastAction();
-        return fileCounter;
+        return movedFiles;
     }
 }

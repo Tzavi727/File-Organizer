@@ -124,7 +124,7 @@ public partial class HomeViewModel : ViewModelBase
         if (string.IsNullOrWhiteSpace(FolderPath) || !Directory.Exists(FolderPath))
             return;
 
-        FilesMoved = _sorterService.ExecuteOrganization(FolderPath);
+        FilesMoved = _sorterService.ExecuteOrganization(FolderPath).Count;
 
         HandleSortResult(FilesMoved);
         RefreshFileList(FolderPath);
@@ -141,7 +141,7 @@ public partial class HomeViewModel : ViewModelBase
             !_ruleService.TryGetExtensionFolder(SelectedExtension, out string folderName))
             return;
 
-        FilesMoved = _sorterService.ExecuteOrganizationByExtension(FolderPath, SelectedExtension, folderName);
+        FilesMoved = _sorterService.ExecuteOrganizationByExtension(FolderPath, SelectedExtension, folderName).Count;
 
         HandleSortResult(FilesMoved);
         RefreshFileList(FolderPath);
