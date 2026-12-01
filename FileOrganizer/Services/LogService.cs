@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Json;
 using FileOrganizer.Configuration;
 using FileOrganizer.Interfaces;
+using FileOrganizer.Records;
 
 namespace FileOrganizer.Services;
 
@@ -16,26 +17,12 @@ public class LogService : ILogService
         _logFilePath = logFilePath;
     }
 
-    public record FileRecord
-    {
-        public required string FileName { get; set; }
-        public required string OldPath { get; set; }
-        public required string NewPath { get; set; }
-    }
-
-    public record SessionLog
-    {
-        public required string SessionId { get; set; }
-        public required string Timestamp { get; set; }
-        public required List<FileRecord> FilesMoved { get; set; }
-    }
-
-    private List<FileRecord> _sessionBuffer = new();
+    private List<FileLogRecord> _sessionBuffer = new();
     private List<SessionLog> _fullLog = new();
 
     public void RecordMove(string fileName, string oldPath, string newPath)
     {
-        _sessionBuffer.Add(new FileRecord
+        _sessionBuffer.Add(new FileLogRecord
         {
             FileName = fileName,
             OldPath = oldPath,
@@ -51,7 +38,7 @@ public class LogService : ILogService
         {
             SessionId = Guid.NewGuid().ToString().Substring(0, 8),
             Timestamp = DateTime.Now.ToString("g"),
-            FilesMoved = new List<FileRecord>(_sessionBuffer)
+            FilesMoved = new List<FileLogRecord>(_sessionBuffer)
         });
 
         _sessionBuffer.Clear();

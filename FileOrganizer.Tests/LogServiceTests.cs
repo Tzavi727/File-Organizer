@@ -1,4 +1,5 @@
 using System.Text.Json;
+using FileOrganizer.Records;
 using FileOrganizer.Services;
 
 namespace FileOrganizer.Tests;
@@ -11,19 +12,19 @@ public class LogServiceTests
         string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         Directory.CreateDirectory(tempDir);
         string logPath = Path.Combine(tempDir, "log.json");
-        
+
         var logService = new LogService(logPath);
 
         try
         {
             logService.RecordMove("doc.txt", "/temp/a/doc.txt", "/temp/b/doc.txt");
             logService.FinalizeSession();
-            
+
             Assert.True(File.Exists(logPath));
-            
+
             string json = File.ReadAllText(logPath);
-            var sessions = JsonSerializer.Deserialize<List<LogService.SessionLog>>(json);
-            
+            var sessions = JsonSerializer.Deserialize<List<SessionLog>>(json);
+
             Assert.NotNull(sessions);
             Assert.Single(sessions);
             Assert.Single(sessions[0].FilesMoved);
@@ -41,16 +42,16 @@ public class LogServiceTests
         string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
         Directory.CreateDirectory(tempDir);
         string logPath = Path.Combine(tempDir, "log.json");
-        
+
         var logService = new LogService(logPath);
 
         try
         {
             logService.FinalizeSession();
-            
+
             string json = File.ReadAllText(logPath);
-            var sessions = JsonSerializer.Deserialize<List<LogService.SessionLog>>(json);
-            
+            var sessions = JsonSerializer.Deserialize<List<SessionLog>>(json);
+
             Assert.NotNull(sessions);
             Assert.Empty(sessions);
         }
