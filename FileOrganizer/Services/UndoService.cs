@@ -1,16 +1,17 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using FileOrganizer.Interfaces;
 
 namespace FileOrganizer.Services;
 
 internal class UndoService : IUndoService
 {
-    public record UndoRecord(string FileName, string OldPath, string NewPath);
+    private record UndoRecord(string FileName, string OldPath, string NewPath);
 
-    private List<UndoRecord> _currentAction = new();
+    private readonly List<UndoRecord> _currentAction = new();
 
-    private Stack<List<UndoRecord>> _undoStack = new();
+    private readonly Stack<List<UndoRecord>> _undoStack = new();
 
     public void AddToCurrentAction(string fileName, string oldPath, string newPath)
     {
@@ -19,11 +20,9 @@ internal class UndoService : IUndoService
 
     public void CommitLastAction()
     {
-        if (_currentAction.Count > 0)
-        {
-            _undoStack.Push(new List<UndoRecord>(_currentAction));
-            ClearCurrentActionList();
-        }
+        if (_currentAction.Count <= 0) return;
+        _undoStack.Push(new List<UndoRecord>(_currentAction));
+        ClearCurrentActionList();
     }
 
     public void ClearCurrentActionList()
@@ -33,17 +32,13 @@ internal class UndoService : IUndoService
 
     public void ExecuteUndo()
     {
-        if (_undoStack.Count > 0)
+        if (_undoStack.Count <= 0) return;
+        
+        var lastMovedFiles = _undoStack.Pop();
+        
+        foreach (var file in lastMovedFiles.Where(file => File.Exists(file.NewPath)))
         {
-            var lastMovedFiles = _undoStack.Pop();
-
-            foreach (UndoRecord move in lastMovedFiles)
-            {
-                if (File.Exists(move.NewPath))
-                {
-                    File.Move(move.NewPath, move.OldPath, overwrite: true);
-                }
-            }
+            File.Move(file.NewPath, file.OldPath, overwrite: true);
         }
     }
 }
