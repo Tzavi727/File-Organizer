@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using FileOrganizer.Configuration;
@@ -17,8 +18,8 @@ public class LogService : ILogService
         _logFilePath = logFilePath;
     }
 
-    private List<FileLogRecord> _sessionBuffer = new();
-    private List<SessionLog> _fullLog = new();
+    private readonly List<FileLogRecord> _sessionBuffer = new();
+    private readonly List<SessionLog> _fullLog = new();
 
     public void RecordMove(string fileName, string oldPath, string newPath)
     {
@@ -37,7 +38,7 @@ public class LogService : ILogService
         _fullLog.Add(new SessionLog
         {
             SessionId = Guid.NewGuid().ToString().Substring(0, 8),
-            Timestamp = DateTime.Now.ToString("g"),
+            Timestamp = DateTime.Now.ToString("g", CultureInfo.InvariantCulture),
             FilesMoved = new List<FileLogRecord>(_sessionBuffer)
         });
 
