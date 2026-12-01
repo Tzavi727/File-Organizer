@@ -7,9 +7,14 @@ using FileOrganizer.Interfaces;
 
 namespace FileOrganizer.Services;
 
-internal class LogService : ILogService
+public class LogService : ILogService
 {
-    private readonly string _logFilePath = AppPaths.LogFilePath;
+    private readonly string _logFilePath;
+
+    public LogService(string logFilePath)
+    {
+        _logFilePath = logFilePath;
+    }
 
     public record FileRecord
     {

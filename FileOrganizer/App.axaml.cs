@@ -25,7 +25,7 @@ public class App : Application
             var filePicker = new AvaloniaFilePickerService(mainWindow, appConfigs);
             var dialogService = new DialogService(mainWindow, appConfigs);
             var undoService = new UndoService();
-            var logService = new LogService();
+            var logService = new LogService(AppPaths.LogFilePath);
             var preferencesService = new PreferencesService();
             var sorterService = new SorterService(appConfigs);
             var trackedSorterService = new TrackedSorterService(sorterService, logService, undoService);
