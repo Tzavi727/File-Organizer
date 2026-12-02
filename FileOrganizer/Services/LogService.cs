@@ -1,36 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using FileOrganizer.Configuration;
 using FileOrganizer.Interfaces;
+using FileOrganizer.Records;
 
 namespace FileOrganizer.Services;
 
-internal class LogService : ILogService
+public class LogService : ILogService
 {
-    private readonly string _logFilePath = AppPaths.LogFilePath;
+    private readonly string _logFilePath;
 
-    public record FileRecord
+    public LogService(string logFilePath)
     {
-        public required string FileName { get; set; }
-        public required string OldPath { get; set; }
-        public required string NewPath { get; set; }
+        _logFilePath = logFilePath;
     }
 
-    public record SessionLog
-    {
-        public required string SessionId { get; set; }
-        public required string Timestamp { get; set; }
-        public required List<FileRecord> FilesMoved { get; set; }
-    }
-
-    private List<FileRecord> _sessionBuffer = new();
-    private List<SessionLog> _fullLog = new();
+    private readonly List<FileLogRecord> _sessionBuffer = new();
+    private readonly List<SessionLog> _fullLog = new();
 
     public void RecordMove(string fileName, string oldPath, string newPath)
     {
-        _sessionBuffer.Add(new FileRecord
+        _sessionBuffer.Add(new FileLogRecord
         {
             FileName = fileName,
             OldPath = oldPath,
@@ -45,8 +38,8 @@ internal class LogService : ILogService
         _fullLog.Add(new SessionLog
         {
             SessionId = Guid.NewGuid().ToString().Substring(0, 8),
-            Timestamp = DateTime.Now.ToString("g"),
-            FilesMoved = new List<FileRecord>(_sessionBuffer)
+            Timestamp = DateTime.Now.ToString("g", CultureInfo.InvariantCulture),
+            FilesMoved = new List<FileLogRecord>(_sessionBuffer)
         });
 
         _sessionBuffer.Clear();
