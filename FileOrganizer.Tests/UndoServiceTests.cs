@@ -7,13 +7,13 @@ public class UndoServiceTests
     {
         var undoService = new UndoService();
 
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        string docDir = Path.Combine(tempDir, "documents");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        string docDirectory = Path.Combine(tempDirectory, "documents");
         const string fileName = "File.txt";
-        string fileOldPath = Path.Combine(tempDir, fileName);
-        string fileNewPath = Path.Combine(docDir, fileName);
+        string fileOldPath = Path.Combine(tempDirectory, fileName);
+        string fileNewPath = Path.Combine(docDirectory, fileName);
 
-        Directory.CreateDirectory(docDir);
+        Directory.CreateDirectory(docDirectory);
         File.WriteAllText(fileNewPath, string.Empty);
 
         try
@@ -26,7 +26,7 @@ public class UndoServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -49,14 +49,14 @@ public class UndoServiceTests
     {
         var undoService = new UndoService();
 
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        string documentDirectory = Path.Combine(tempDir, "documents");
-        string videoDirectory = Path.Combine(tempDir, "videos");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        string documentDirectory = Path.Combine(tempDirectory, "documents");
+        string videoDirectory = Path.Combine(tempDirectory, "videos");
         const string textFileName = "textFile.txt";
         const string videoFileName = "videoFile.mp4";
-        string videoFileOldPath = Path.Combine(tempDir, videoFileName);
+        string videoFileOldPath = Path.Combine(tempDirectory, videoFileName);
         string videoFileNewPath = Path.Combine(videoDirectory, videoFileName);
-        string textFileOldPath = Path.Combine(tempDir, textFileName);
+        string textFileOldPath = Path.Combine(tempDirectory, textFileName);
         string textFileNewPath = Path.Combine(documentDirectory, textFileName);
 
         Directory.CreateDirectory(documentDirectory);
@@ -77,7 +77,7 @@ public class UndoServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -86,14 +86,14 @@ public class UndoServiceTests
     {
         var undoService = new UndoService();
 
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        string documentDirectory = Path.Combine(tempDir, "documents");
-        string videoDirectory = Path.Combine(tempDir, "videos");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        string documentDirectory = Path.Combine(tempDirectory, "documents");
+        string videoDirectory = Path.Combine(tempDirectory, "videos");
         const string textFileName = "textFile.txt";
         const string videoFileName = "videoFile.mp4";
-        string videoFileOldPath = Path.Combine(tempDir, videoFileName);
+        string videoFileOldPath = Path.Combine(tempDirectory, videoFileName);
         string videoFileNewPath = Path.Combine(videoDirectory, videoFileName);
-        string textFileOldPath = Path.Combine(tempDir, textFileName);
+        string textFileOldPath = Path.Combine(tempDirectory, textFileName);
         string textFileNewPath = Path.Combine(documentDirectory, textFileName);
 
         Directory.CreateDirectory(documentDirectory);
@@ -120,7 +120,7 @@ public class UndoServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -129,14 +129,14 @@ public class UndoServiceTests
     {
         var undoService = new UndoService();
 
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        string documentDirectory = Path.Combine(tempDir, "documents");
-        string videoDirectory = Path.Combine(tempDir, "videos");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        string documentDirectory = Path.Combine(tempDirectory, "documents");
+        string videoDirectory = Path.Combine(tempDirectory, "videos");
         const string textFileName = "textFile.txt";
         const string videoFileName = "videoFile.mp4";
-        string videoFileOldPath = Path.Combine(tempDir, videoFileName);
+        string videoFileOldPath = Path.Combine(tempDirectory, videoFileName);
         string videoFileNewPath = Path.Combine(videoDirectory, videoFileName);
-        string textFileOldPath = Path.Combine(tempDir, textFileName);
+        string textFileOldPath = Path.Combine(tempDirectory, textFileName);
         string textFileNewPath = Path.Combine(documentDirectory, textFileName);
 
         Directory.CreateDirectory(documentDirectory);
@@ -161,7 +161,7 @@ public class UndoServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 }
