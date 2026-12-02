@@ -9,9 +9,9 @@ public class LogServiceTests
     [Fact]
     public void CommitSession_WhenSessionFinished_ShouldWriteLogFile()
     {
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        Directory.CreateDirectory(tempDir);
-        string logPath = Path.Combine(tempDir, "log.json");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(tempDirectory);
+        string logPath = Path.Combine(tempDirectory, "log.json");
 
         var logService = new LogService(logPath);
 
@@ -32,16 +32,16 @@ public class LogServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
     [Fact]
     public void FinalizeSession_WhenNoMovesRecorded_WritesEmptySessionList()
     {
-        string tempDir = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        Directory.CreateDirectory(tempDir);
-        string logPath = Path.Combine(tempDir, "log.json");
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(tempDirectory);
+        string logPath = Path.Combine(tempDirectory, "log.json");
 
         var logService = new LogService(logPath);
 
@@ -57,7 +57,7 @@ public class LogServiceTests
         }
         finally
         {
-            Directory.Delete(tempDir, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 }

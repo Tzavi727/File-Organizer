@@ -10,22 +10,22 @@ public class SorterServiceTests
         var ruleService = new RuleService();
         var sorter = new SorterService(ruleService);
 
-        string fakePath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        string fakeFileName = "FileRuleThatIsNotRegistered.test";
-        string fakeFile = Path.Combine(fakePath, fakeFileName);
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        const string fileName = "FileRuleThatIsNotRegistered.test";
+        string filePath = Path.Combine(tempDirectory, fileName);
 
-        Directory.CreateDirectory(fakePath);
-        File.WriteAllText(fakeFile, string.Empty);
+        Directory.CreateDirectory(tempDirectory);
+        File.WriteAllText(filePath, string.Empty);
 
         try
         {
-            var movedFiles = sorter.ExecuteOrganization(fakePath);
+            var movedFiles = sorter.ExecuteOrganization(tempDirectory);
             Assert.Empty(movedFiles);
-            Assert.True(File.Exists(fakeFile));
+            Assert.True(File.Exists(filePath));
         }
         finally
         {
-            Directory.Delete(fakePath, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -37,24 +37,24 @@ public class SorterServiceTests
 
         ruleService.SetNewRule("txt", "documents");
 
-        string fakePath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        const string fakeFileName = "FileRuleThatIsRegistered.txt";
-        string fakeFile = Path.Combine(fakePath, fakeFileName);
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        const string fileName = "FileRuleThatIsRegistered.txt";
+        string filePath = Path.Combine(tempDirectory, fileName);
 
-        Directory.CreateDirectory(fakePath);
-        File.WriteAllText(fakeFile, string.Empty);
+        Directory.CreateDirectory(tempDirectory);
+        File.WriteAllText(filePath, string.Empty);
 
         try
         {
-            var movedFiles = sorter.ExecuteOrganization(fakePath);
+            var movedFiles = sorter.ExecuteOrganization(tempDirectory);
             Assert.Single(movedFiles);
-            Assert.False(File.Exists(fakeFile));
-            Assert.True(File.Exists(Path.Combine(fakePath, "documents", fakeFileName)));
-            Assert.Equal(fakeFileName, movedFiles[0].FileName);
+            Assert.False(File.Exists(filePath));
+            Assert.True(File.Exists(Path.Combine(tempDirectory, "documents", fileName)));
+            Assert.Equal(fileName, movedFiles[0].FileName);
         }
         finally
         {
-            Directory.Delete(fakePath, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -64,28 +64,28 @@ public class SorterServiceTests
         var ruleService = new RuleService();
         var sorter = new SorterService(ruleService);
 
-        string fakePath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        const string fakeFileNameDotTxt = "FileRuleThatIsRegistered.txt";
-        const string fakeFileNameDotTest = "FileRuleThatIsNotRegistered.test";
-        string fakeFileTxt = Path.Combine(fakePath, fakeFileNameDotTxt);
-        string fakeFileTest = Path.Combine(fakePath, fakeFileNameDotTest);
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        const string textFileName = "FileRuleThatIsRegistered.txt";
+        const string videoFileName = "FileRuleThatIsNotRegistered.mp4";
+        string textFilePath = Path.Combine(tempDirectory, textFileName);
+        string videoFilePath = Path.Combine(tempDirectory, videoFileName);
 
-        Directory.CreateDirectory(fakePath);
-        File.WriteAllText(fakeFileTxt, string.Empty);
-        File.WriteAllText(fakeFileTest, string.Empty);
+        Directory.CreateDirectory(tempDirectory);
+        File.WriteAllText(textFilePath, string.Empty);
+        File.WriteAllText(videoFilePath, string.Empty);
 
         try
         {
-            var movedFiles = sorter.ExecuteOrganizationByExtension(fakePath, "txt", "documents");
+            var movedFiles = sorter.ExecuteOrganizationByExtension(tempDirectory, "txt", "documents");
             Assert.Single(movedFiles);
-            Assert.False(File.Exists(fakeFileTxt));
-            Assert.True(File.Exists(Path.Combine(fakePath, "documents", fakeFileNameDotTxt)));
-            Assert.True(File.Exists(fakeFileTest));
-            Assert.Equal(fakeFileNameDotTxt, movedFiles[0].FileName);
+            Assert.False(File.Exists(textFilePath));
+            Assert.True(File.Exists(Path.Combine(tempDirectory, "documents", textFileName)));
+            Assert.True(File.Exists(videoFilePath));
+            Assert.Equal(textFileName, movedFiles[0].FileName);
         }
         finally
         {
-            Directory.Delete(fakePath, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 
@@ -98,30 +98,30 @@ public class SorterServiceTests
         ruleService.SetNewRule("txt", "documents");
         ruleService.SetNewRule("png", "images");
 
-        string fakePath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        const string fakeFileNameDotTxt = "PlaceholderText.txt";
-        const string fakeFileNameDotPng = "PlaceholderTexture.png";
-        string fakeFileTxt = Path.Combine(fakePath, fakeFileNameDotTxt);
-        string fakeFilePng = Path.Combine(fakePath, fakeFileNameDotPng);
+        string tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        const string textFileName = "PlaceholderText.txt";
+        const string imageFileName = "PlaceholderTexture.png";
+        string textFilePath = Path.Combine(tempDirectory, textFileName);
+        string imageFilePath = Path.Combine(tempDirectory, imageFileName);
 
-        Directory.CreateDirectory(fakePath);
-        File.WriteAllText(fakeFileTxt, string.Empty);
-        File.WriteAllText(fakeFilePng, string.Empty);
+        Directory.CreateDirectory(tempDirectory);
+        File.WriteAllText(textFilePath, string.Empty);
+        File.WriteAllText(imageFilePath, string.Empty);
 
         try
         {
-            var movedFiles = sorter.ExecuteOrganization(fakePath);
-            Assert.False(File.Exists(fakeFileTxt));
-            Assert.False(File.Exists(fakeFilePng));
-            Assert.True(File.Exists(Path.Combine(fakePath, "documents", fakeFileNameDotTxt)));
-            Assert.True(File.Exists(Path.Combine(fakePath, "images", fakeFileNameDotPng)));
+            var movedFiles = sorter.ExecuteOrganization(tempDirectory);
+            Assert.False(File.Exists(textFilePath));
+            Assert.False(File.Exists(imageFilePath));
+            Assert.True(File.Exists(Path.Combine(tempDirectory, "documents", textFileName)));
+            Assert.True(File.Exists(Path.Combine(tempDirectory, "images", imageFileName)));
             Assert.Equal(2, movedFiles.Count);
-            Assert.Contains(movedFiles, f => f.FileName == fakeFileNameDotTxt);
-            Assert.Contains(movedFiles, f => f.FileName == fakeFileNameDotPng);
+            Assert.Contains(movedFiles, f => f.FileName == textFileName);
+            Assert.Contains(movedFiles, f => f.FileName == imageFileName);
         }
         finally
         {
-            Directory.Delete(fakePath, true);
+            Directory.Delete(tempDirectory, true);
         }
     }
 }

@@ -107,13 +107,13 @@ public class UndoServiceTests
             undoService.CommitLastAction();
             undoService.AddToCurrentAction(videoFileName, videoFileOldPath, videoFileNewPath);
             undoService.CommitLastAction();
-            
+
             undoService.ExecuteUndo();
             Assert.True(File.Exists(videoFileOldPath));
             Assert.False(File.Exists(videoFileNewPath));
             Assert.False(File.Exists(textFileOldPath));
             Assert.True(File.Exists(textFileNewPath));
-            
+
             undoService.ExecuteUndo();
             Assert.True(File.Exists(textFileOldPath));
             Assert.False(File.Exists(textFileNewPath));
@@ -149,9 +149,9 @@ public class UndoServiceTests
             undoService.AddToCurrentAction(textFileName, textFileOldPath, textFileNewPath);
             undoService.AddToCurrentAction(videoFileName, videoFileOldPath, videoFileNewPath);
             undoService.CommitLastAction();
-            
+
             File.Delete(videoFileNewPath);
-            
+
             var exception = Record.Exception(undoService.ExecuteUndo);
             Assert.Null(exception);
             Assert.True(File.Exists(textFileOldPath));
