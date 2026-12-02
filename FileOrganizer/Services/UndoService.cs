@@ -6,7 +6,7 @@ using FileOrganizer.Records;
 
 namespace FileOrganizer.Services;
 
-internal class UndoService : IUndoService
+public class UndoService : IUndoService
 {
     private readonly List<UndoRecord> _currentAction = new();
 
